@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendrier de garde alternée 2027 à imprimer : 1 semaine sur 2, 2-2-3, 2-2-5-5</title>
+<meta name="description" content="Choisissez un rythme (1 semaine sur 2, 2-2-3 ou 2-2-5-5) et une date de départ : calendrier des périodes avec numéros de semaine, à imprimer. Calcul dans votre navigateur.">
+<link rel="canonical" href="https://budgetfacile.github.io/calendrier-garde-alternee.html">
+<meta property="og:title" content="Calendrier de garde alternée 2027 à imprimer : 1 semaine sur 2, 2-2-3, 2-2-5-5">
+<meta property="og:description" content="Générez le calendrier de garde alternée avec les numéros de semaine, sans inscription.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+<style>.imprimer-bouton{margin:1rem 0}@media print{.entete,.pied,.imprimer-bouton,.pas-impression,form{display:none!important}body{font-size:11pt}table{page-break-inside:auto}tr{page-break-inside:avoid}thead{display:table-header-group}}</style>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://budgetfacile.github.io/"}]}</script>
+</head>
+<body>
+<header class="entete"><div class="conteneur">
+<a class="logo" href="index.html">Budget <span>Facile</span></a>
+<nav><a href="index.html">Articles</a><a href="modeles.html">Modèles Excel</a><a href="outils-gratuits.html">Gratuit</a></nav>
+</div></header>
+<main class="conteneur">
+<article class="article"><h1>Calendrier de garde alternée 2027 à imprimer</h1>
+<p>Choisissez un rythme, la date où commence la première période du parent&nbsp;A, et la durée à afficher. Le calendrier liste chaque période avec ses dates et son numéro de semaine ISO. Le calcul se fait dans votre navigateur, rien n'est envoyé ni enregistré. Cet outil organise un calendrier ; il ne remplace ni votre jugement du juge aux affaires familiales ni une convention.</p>
+<form id="garde" onsubmit="return false">
+<p><label for="rythme"><strong>Rythme</strong></label><br>
+<select id="rythme"><option value="semaine">1 semaine sur 2 (changement le jour de départ)</option><option value="223">2-2-3 (cycle de 14 jours)</option><option value="2255">2-2-5-5 (cycle de 14 jours)</option></select></p>
+<p><label for="debut"><strong>Début de la première période du parent A</strong></label><br>
+<input id="debut" type="date" value="2026-12-28"></p>
+<p><label for="duree"><strong>Durée affichée</strong></label><br>
+<select id="duree"><option value="12">12 semaines</option><option value="26">26 semaines</option><option value="52">52 semaines</option></select></p>
+</form>
+<h2>Calendrier</h2>
+<div class="tableau-defile" tabindex="0" role="region" aria-label="Tableau, défilement horizontal au clavier"><table>
+<thead><tr><th>Parent</th><th>Du</th><th>Au</th><th>Jours</th><th>Semaine ISO du début</th></tr></thead>
+<tbody id="lignes"></tbody></table></div>
+<p id="g-msg" aria-live="polite"></p>
+<p class="pas-impression imprimer-bouton"><button type="button" onclick="window.print()">Imprimer ce calendrier</button></p>
+<h2>Comment c'est calculé</h2>
+<p>Le <strong>1 semaine sur 2</strong> alterne des blocs de 7 jours à partir de la date de départ. Le <strong>2-2-3</strong> suit un cycle de 14 jours à partir de cette date : A deux jours, B deux jours, A trois jours, puis B deux jours, A deux jours, B trois jours. Exemple : départ le lundi 28 décembre 2026 en 2-2-3 : A du 28 au 29 décembre, B du 30 au 31, A du 1er au 3 janvier, B du 4 au 5, A du 6 au 7, B du 8 au 10.</p>
+<p>Le <strong>2-2-5-5</strong> suit aussi un cycle de 14 jours : A deux jours, B deux jours, A cinq jours, B cinq jours. Exemple : départ le lundi 28 décembre 2026 : A du 28 au 29 décembre, B du 30 au 31, A du 1er au 5 janvier, B du 6 au 10.</p>
+<p>Attention au changement d'année : la semaine ISO du 28 décembre 2026 est la semaine 53, celle du 4 janvier 2027 est la semaine 1. Les calendriers « semaines paires et impaires » se décalent donc en début d'année : ici, c'est la date de départ qui compte, pas la parité. Les vacances scolaires et les jours fériés ne sont pas pris en compte : adaptez-les à votre convention. Pour budgéter les frais de chaque foyer : <a href="calculateur-reste-a-vivre.html">calculateur de reste à vivre</a>.</p>
+<noscript><p>Ce générateur demande JavaScript. Sans lui, alternez des blocs de 7 jours à partir de votre date de départ.</p></noscript>
+</article>
+</main>
+<footer class="pied"><div class="conteneur">
+<p>Budget Facile — conseils simples pour gérer son argent, en français.</p>
+<p class="petit">Les articles sont informatifs et ne constituent pas un conseil financier personnalisé.
+Les modèles Excel présentés sont vendus par Budget Facile via Gumroad.</p>
+</div></footer>
+<script id="noyau">
+function jourUTC(iso) { var p = iso.split("-"); return Date.UTC(+p[0], +p[1] - 1, +p[2]); }
+function isoDepuis(ms) { var d = new Date(ms); return d.getUTCFullYear() + "-" + ("0" + (d.getUTCMonth() + 1)).slice(-2) + "-" + ("0" + d.getUTCDate()).slice(-2); }
+function semaineISO(ms) {
+  var d = new Date(ms); var j = (d.getUTCDay() + 6) % 7;
+  var jeudi = new Date(ms + (3 - j) * 86400000);
+  var an = jeudi.getUTCFullYear();
+  var j1 = Date.UTC(an, 0, 1);
+  return Math.floor((jeudi.getTime() - j1) / 86400000 / 7) + 1;
+}
+var MOTIF = { semaine: "AAAAAAABBBBBBB", "223": "AABBAAABBAABBB", "2255": "AABBAAAAABBBBB" };
+function periodes(rythme, debutIso, semaines) {
+  var motif = MOTIF[rythme]; var t0 = jourUTC(debutIso); var n = semaines * 7; var out = [];
+  for (var i = 0; i < n; i++) {
+    var p = motif.charAt(i % 14);
+    if (out.length && out[out.length - 1].parent === p) { out[out.length - 1].fin = t0 + i * 86400000; out[out.length - 1].jours++; }
+    else { out.push({ parent: p, debut: t0 + i * 86400000, fin: t0 + i * 86400000, jours: 1 }); }
+  }
+  return out.map(function (x) { return { parent: x.parent, debut: isoDepuis(x.debut), fin: isoDepuis(x.fin), jours: x.jours, semaine: semaineISO(x.debut) }; });
+}
+(function () {
+  if (typeof document === "undefined") { return; }
+  function fr(iso) { var p = iso.split("-"); var j = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."][new Date(jourUTC(iso)).getUTCDay()]; return j + "\u00a0" + p[2] + "/" + p[1] + "/" + p[0]; }
+  function rendre() {
+    var tb = document.getElementById("lignes"); var m = document.getElementById("g-msg");
+    var d = document.getElementById("debut").value;
+    tb.textContent = "";
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(d)) { m.textContent = "Choisissez une date de départ."; return; }
+    var ps = periodes(document.getElementById("rythme").value, d, parseInt(document.getElementById("duree").value, 10));
+    ps.forEach(function (p) {
+      var tr = document.createElement("tr");
+      [["Parent " + p.parent], [fr(p.debut)], [fr(p.fin)], [String(p.jours)], [String(p.semaine)]].forEach(function (c) { var td = document.createElement("td"); td.textContent = c[0]; tr.appendChild(td); });
+      tb.appendChild(tr);
+    });
+    m.textContent = ps.length + " périodes affichées.";
+  }
+  ["rythme", "debut", "duree"].forEach(function (id) { document.getElementById(id).addEventListener("input", rendre); });
+  rendre();
+})();
+if (typeof module !== "undefined") { module.exports = { periodes: periodes, semaineISO: semaineISO }; }
+</script>
+</body>
+</html>

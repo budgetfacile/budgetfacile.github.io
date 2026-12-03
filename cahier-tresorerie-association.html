@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cahier de trésorerie d'association : modèle gratuit à remplir</title>
+<meta name="description" content="Tableau gratuit de recettes et dépenses pour une petite association : cotisations, subventions, dons, solde, et rappel de quelques règles de conservation avec leurs sources.">
+<link rel="canonical" href="https://budgetfacile.github.io/cahier-tresorerie-association.html">
+<meta property="og:title" content="Cahier de trésorerie d'association : modèle gratuit à remplir">
+<meta property="og:description" content="Tableau gratuit de recettes et dépenses pour une petite association : cotisations, subventions, dons, solde, et rappel de quelques règles de conservation avec leurs sources.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+<style>
+:root {
+  --vert: #29734f;
+  --vert-clair: #e6f2ec;
+  --orange: #b94a30;
+  --th-texte: #ffffff;
+  --texte: #2a2a2a;
+  --gris: #6b6b6b;
+  --fond: #f7f4ee;
+  --carte: #ffffff;
+  --bord: #e2ddd3;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --vert: #6cc49a;
+    --th-texte: #171a18;
+    --vert-clair: #1f3a2e;
+    --texte: #ece9e2;
+    --gris: #a9a59c;
+    --fond: #171a18;
+    --carte: #212522;
+    --bord: #333a35;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.conteneur { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+a { color: var(--vert); }
+.entete { border-bottom: 1px solid var(--bord); background: var(--carte); }
+.entete .conteneur { display: flex; justify-content: space-between; align-items: center; min-height: 60px; flex-wrap: wrap; gap: 8px; }
+.logo { font-weight: 700; font-size: 1.3rem; text-decoration: none; color: var(--texte); }
+.logo span { color: var(--vert); }
+nav a { display: inline-block; margin-left: 12px; padding: 10px 6px; text-decoration: none; font-weight: 600; }
+.intro { padding: 40px 0 16px; }
+.intro h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 8px; color: var(--vert); }
+.grille { display: grid; gap: 16px; padding-bottom: 40px; }
+.carte {
+  display: block; background: var(--carte); border: 1px solid var(--bord); border-radius: 12px;
+  padding: 18px 20px; text-decoration: none; color: var(--texte);
+}
+.carte h2 { font-size: 1.15rem; margin: 0 0 6px; color: var(--vert); }
+.carte p { margin: 0 0 12px; color: var(--gris); }
+.article { padding: 32px 0 40px; }
+.article h1 { font-size: 1.9rem; line-height: 1.25; color: var(--vert); margin-bottom: 4px; }
+.article h2 { font-size: 1.35rem; margin-top: 32px; }
+.article h3 { font-size: 1.05rem; margin: 20px 0 4px; color: var(--vert); }
+.date { color: var(--gris); font-size: 0.9rem; margin-top: 0; }
+table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 0.95rem; }
+th, td { border: 1px solid var(--bord); padding: 6px 10px; text-align: left; }
+th { background: var(--vert); color: var(--th-texte); }
+td.n { text-align: right; font-variant-numeric: tabular-nums; }
+.tableau-defile { overflow-x: auto; }
+.encart { background: var(--vert-clair); border-radius: 12px; padding: 18px 20px; margin-top: 36px; }
+.encart-titre { font-weight: 700; margin: 0 0 6px; color: var(--vert); }
+.bouton {
+  display: inline-block; background: var(--orange); color: #fff; text-decoration: none;
+  font-weight: 700; padding: 10px 18px; border-radius: 999px;
+}
+.pied { border-top: 1px solid var(--bord); padding: 24px 0; color: var(--gris); font-size: 0.9rem; }
+.petit { font-size: 0.8rem; }
+input[type="number"] {
+  font: inherit; font-size: 1rem; color: var(--texte); background: var(--carte);
+  border: 1px solid var(--gris); border-radius: 8px; padding: 10px 12px;
+  min-height: 44px; width: 100%; max-width: 20rem;
+}
+input::placeholder { color: var(--gris); opacity: 1; }
+a:focus-visible, input:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+@media print {
+  :root { --texte: #000; --fond: #fff; --carte: #fff; --vert: #1d5a3c; --gris: #333; --bord: #999; --vert-clair: #fff; --th-texte: #000; }
+  body { font-size: 12pt; line-height: 1.4; }
+  nav, .encart .bouton, #ajout { display: none; }
+  a { color: #000; }
+  th { background: #fff; color: #000; border-bottom: 2px solid #000; }
+  table, tr { page-break-inside: avoid; }
+}
+
+select { font: inherit; font-size: 1rem; color: var(--texte); background: var(--carte); border: 1px solid var(--gris); border-radius: 8px; padding: 10px 12px; min-height: 44px; width: 100%; }
+input[type="text"] { font: inherit; font-size: 1rem; color: var(--texte); background: var(--carte); border: 1px solid var(--gris); border-radius: 8px; padding: 10px 12px; min-height: 44px; width: 100%; }
+#ajout { font: inherit; font-size: 1rem; font-weight: 600; min-height: 44px; padding: 10px 18px; border-radius: 8px; border: 1px solid var(--gris); background: var(--carte); color: var(--texte); cursor: pointer; }
+#ajout:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+select:focus-visible, input[type="text"]:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+td input[type="number"] { max-width: 9rem; text-align: right; }
+</style>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://budgetfacile.github.io/"}]}</script>
+</head>
+<body>
+<header class="entete"><div class="conteneur">
+<a class="logo" href="index.html">Budget <span>Facile</span></a>
+<nav><a href="index.html">Articles</a><a href="outils-gratuits.html">Gratuit</a></nav>
+</div></header>
+<main class="conteneur">
+<article class="article"><h1>Cahier de trésorerie d'une petite association : modèle gratuit</h1>
+<p>Ce tableau sert à suivre les recettes et les dépenses d'une association et à voir le solde. Les lignes pré-remplies sont des <strong>exemples inventés</strong> : remplacez-les par vos chiffres. Le calcul se fait dans votre navigateur, rien n'est envoyé ni enregistré. Informations générales : ni conseil juridique, ni conseil comptable.</p>
+<p><strong>À savoir avant de saisir.</strong> Rien n'est enregistré : si vous fermez ou rechargez la page, tout est perdu (imprimez ou recopiez vos chiffres avant). Saisissez des montants positifs : un montant négatif ou illisible est compté pour 0. Le solde calculé ne vaut que pour les lignes saisies ; il ne remplace ni le relevé de compte ni une comptabilité.</p>
+
+<form id="cahier" onsubmit="return false">
+<p><label for="initial">Solde en début de période (€, négatif si le compte est à découvert)</label><br>
+<input id="initial" type="number" step="any" inputmode="decimal" value="1200"></p>
+<div class="tableau-defile" tabindex="0" role="region" aria-label="Tableau, défilement horizontal au clavier"><table>
+<thead><tr><th>Libellé (exemple)</th><th>Nature</th><th>Montant (€)</th></tr></thead>
+<tbody id="lignes"></tbody>
+</table></div>
+<p><button type="button" id="ajout">Ajouter une ligne</button></p>
+</form>
+
+<h2>Résultat</h2>
+<div class="tableau-defile" tabindex="0" role="region" aria-label="Tableau, défilement horizontal au clavier"><table>
+<tr><th>Mesure</th><th>Valeur</th></tr>
+<tr><td>Total des recettes</td><td class="n" id="r-recettes">—</td></tr>
+<tr><td>dont cotisations</td><td class="n" id="r-cotisation">—</td></tr>
+<tr><td>dont subventions publiques</td><td class="n" id="r-subvention">—</td></tr>
+<tr><td>dont dons</td><td class="n" id="r-don">—</td></tr>
+<tr><td>dont ventes et autres recettes</td><td class="n" id="r-vente">—</td></tr>
+<tr><td>Total des dépenses</td><td class="n" id="r-depenses">—</td></tr>
+<tr><td>Solde en fin de période (début + recettes − dépenses)</td><td class="n" id="r-solde">—</td></tr>
+</table></div>
+<p id="r-seuils" aria-live="polite"></p>
+
+<h2>Ce que disent les sources officielles (lues le 3 décembre 2026)</h2>
+<p>Les règles changent et dépendent de la situation de chaque association : vérifiez toujours la page officielle à la date où vous lisez. Ces trois rappels datent du 3 décembre 2026 et ne sont pas relus automatiquement.</p>
+<ul>
+<li><strong>Comptabilité.</strong> La loi du 1er juillet 1901 n'impose aucune obligation comptable en soi ; les statuts prévoient en général que le trésorier rende compte à l'assemblée. Source : <a href="https://associations.gouv.fr/reglementation-comptable">associations.gouv.fr, réglementation comptable</a> (date de page non affichée, lue le 3 décembre 2026).</li>
+<li><strong>Conservation des documents.</strong> Documents financiers : au minimum 10&nbsp;ans. Documents fiscaux : au minimum 6&nbsp;ans. Documents de fonctionnement (convocations, procès-verbaux, rapports) : au minimum 5&nbsp;ans. Source : <a href="https://associations.gouv.fr/faq/thematiques/droits-des-associations/statuts">associations.gouv.fr, foire aux questions</a> (date de page non affichée, lue le 3 décembre 2026). Un allongement du délai fiscal à 10&nbsp;ans pour certains documents à partir de 2027 a été signalé, mais n'a pas été vérifié à la source par l'éditeur de cette page : renseignez-vous auprès de l'administration fiscale.</li>
+<li><strong>Seuil de 153&nbsp;000&nbsp;€.</strong> Un commissaire aux comptes est obligatoire pour une association qui reçoit au moins 153&nbsp;000&nbsp;€ de subventions publiques, ou dont les dons ouvrant droit à réduction d'impôt dépassent 153&nbsp;000&nbsp;€ par an ; les deux seuils s'apprécient séparément. D'autres critères existent pour les associations qui exercent une activité économique. Source : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F2907">service-public.gouv.fr, fiche F2907</a> (page vérifiée le 7 août 2026, lue le 3 décembre 2026).</li>
+</ul>
+<p>Ce modèle ne couvre pas : le plan comptable des associations, les reçus fiscaux pour les dons, la protection des données de la liste d'adhérents, ni les obligations liées à un financeur. Pour ces points, consultez les sites officiels ou un professionnel.</p>
+<noscript><p>Ce tableau demande JavaScript. Sans lui, additionnez les recettes, additionnez les dépenses, puis calculez : solde de début + recettes − dépenses.</p></noscript>
+</article>
+</main>
+<footer class="pied"><div class="conteneur">
+<p>Budget Facile — conseils simples pour gérer son argent, en français.</p>
+<p class="petit">Les articles sont informatifs et ne constituent pas un conseil financier, juridique ou comptable personnalisé.</p>
+</div></footer>
+<script id="noyau">
+// Calcul en centimes entiers. Natures : cotisation, subvention, don, vente (recettes) ; depense.
+var SEUIL = 15300000; // 153 000 EUR en centimes (service-public F2907, page vérifiée le 07/08/2026)
+function versCentimes(x) { var v = Number(x); return isFinite(v) && v > 0 ? Math.round(v * 100) : 0; }
+// Solde de début : peut être négatif (compte à découvert). Vide ou illisible = 0.
+function versCentimesSigne(x) { var v = Number(x); return isFinite(v) ? Math.round(v * 100) : 0; }
+function bilan(initial, lignes) {
+  var par = { cotisation: 0, subvention: 0, don: 0, vente: 0 }, dep = 0;
+  lignes.forEach(function (l) {
+    var c = versCentimes(l.montant);
+    if (l.nature === "depense") { dep += c; }
+    else if (Object.prototype.hasOwnProperty.call(par, l.nature)) { par[l.nature] += c; }
+  });
+  var rec = par.cotisation + par.subvention + par.don + par.vente, ini = versCentimesSigne(initial);
+  return {
+    initial: ini, recettes: rec, depenses: dep, solde: ini + rec - dep,
+    cotisation: par.cotisation, subvention: par.subvention, don: par.don, vente: par.vente,
+    subventionAtteint: par.subvention >= SEUIL, donAtteint: par.don > SEUIL
+  };
+}
+function nbsp() { return " "; }
+function fmtEuros(c) {
+  var neg = c < 0, a = Math.abs(c);
+  var ent = String(Math.floor(a / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, nbsp());
+  return (neg ? "-" : "") + ent + "," + ("0" + (a % 100)).slice(-2) + nbsp() + "€";
+}
+function rendu(b) {
+  return {
+    recettes: fmtEuros(b.recettes), cotisation: fmtEuros(b.cotisation), subvention: fmtEuros(b.subvention),
+    don: fmtEuros(b.don), vente: fmtEuros(b.vente), depenses: fmtEuros(b.depenses), solde: fmtEuros(b.solde),
+    seuils: "Information : subventions publiques saisies " + (b.subventionAtteint ? "égales ou supérieures à" : "inférieures à") +
+      " 153" + nbsp() + "000" + nbsp() + "€ ; dons saisis " + (b.donAtteint ? "supérieurs à" : "inférieurs ou égaux à") +
+      " 153" + nbsp() + "000" + nbsp() + "€. Indication seulement, sans valeur de constat : seuls les dons ouvrant droit à réduction d'impôt et les subventions publiques comptent pour le seuil légal, et d'autres critères existent (voir la source ci-dessus)."
+  };
+}
+</script>
+<script>
+(function () {
+  var exemple = [
+    ["Cotisations de 25 adhérents (exemple)", "cotisation", 500],
+    ["Don d'un particulier (exemple)", "don", 150],
+    ["Subvention de la commune (exemple)", "subvention", 800],
+    ["Buvette de la fête (exemple)", "vente", 230.5],
+    ["Assurance (exemple)", "depense", 120],
+    ["Location de salle (exemple)", "depense", 310.4],
+    ["Fournitures (exemple)", "depense", 45.9],
+    ["Affranchissement (exemple)", "depense", 75],
+    ["", "vente", ""],
+    ["", "depense", ""]
+  ];
+  var noms = { cotisation: "Recette : cotisation", subvention: "Recette : subvention publique", don: "Recette : don", vente: "Recette : vente ou autre", depense: "Dépense" };
+  var corps = document.getElementById("lignes");
+  function ajouter(e) {
+    var i = corps.querySelectorAll("tr").length;
+    var tr = document.createElement("tr");
+    var td1 = document.createElement("td"), td2 = document.createElement("td"), td3 = document.createElement("td");
+    var t = document.createElement("input"); t.type = "text"; t.value = e[0]; t.setAttribute("aria-label", "Libellé ligne " + (i + 1));
+    var s = document.createElement("select"); s.setAttribute("aria-label", "Nature ligne " + (i + 1));
+    Object.keys(noms).forEach(function (k) { var o = document.createElement("option"); o.value = k; o.textContent = noms[k]; if (k === e[1]) o.selected = true; s.appendChild(o); });
+    var m = document.createElement("input"); m.type = "number"; m.min = "0"; m.step = "any"; m.value = e[2]; m.setAttribute("inputmode", "decimal"); m.setAttribute("aria-label", "Montant ligne " + (i + 1));
+    td1.appendChild(t); td2.appendChild(s); td3.appendChild(m); tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
+    corps.appendChild(tr);
+  }
+  exemple.forEach(ajouter);
+  document.getElementById("ajout").addEventListener("click", function () { ajouter(["", "depense", ""]); });
+  var ids = ["recettes", "cotisation", "subvention", "don", "vente", "depenses", "solde"];
+  function calcul() {
+    var lignes = [];
+    corps.querySelectorAll("tr").forEach(function (tr) {
+      lignes.push({ nature: tr.querySelector("select").value, montant: tr.querySelector('input[type="number"]').value });
+    });
+    var t = rendu(bilan(document.getElementById("initial").value, lignes));
+    ids.forEach(function (k) { document.getElementById("r-" + k).textContent = t[k]; });
+    document.getElementById("r-seuils").textContent = t.seuils;
+  }
+  document.getElementById("cahier").addEventListener("input", calcul);
+  document.getElementById("cahier").addEventListener("change", calcul);
+  calcul();
+})();
+</script>
+</body>
+</html>

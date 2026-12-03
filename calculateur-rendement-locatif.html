@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculateur de rendement locatif brut et net de charges : estimation</title>
+<meta name="description" content="Saisissez le loyer, les charges et le prix d'achat : rendement locatif brut et rendement après charges non récupérables. Calcul dans votre navigateur, information et non conseil.">
+<link rel="canonical" href="https://budgetfacile.github.io/calculateur-rendement-locatif.html">
+<meta property="og:title" content="Calculateur de rendement locatif brut et net de charges : estimation">
+<meta property="og:description" content="Saisissez le loyer, les charges et le prix d'achat : rendement locatif brut et rendement après charges non récupérables. Calcul dans votre navigateur, information et non conseil.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://budgetfacile.github.io/"}]}</script>
+</head>
+<body>
+<header class="entete"><div class="conteneur">
+<a class="logo" href="index.html">Budget <span>Facile</span></a>
+<nav><a href="index.html">Articles</a><a href="outils-gratuits.html">Gratuit</a></nav>
+</div></header>
+<main class="conteneur">
+<article class="article"><h1>Calculateur : rendement locatif brut et net de charges</h1>
+<p>Saisissez le loyer mensuel hors charges, les charges récupérables, les charges annuelles qui restent à votre charge et le prix d'achat : le calculateur donne le loyer annuel et deux rendements. Le calcul se fait dans votre navigateur, rien n'est envoyé ni enregistré. C'est une estimation arithmétique : ni un conseil fiscal, ni une promesse de rendement.</p>
+
+<form id="rdt" onsubmit="return false">
+<p><label for="loyer">Loyer mensuel hors charges (€)</label><br>
+<input id="loyer" type="number" min="0" step="any" inputmode="decimal" placeholder="600"></p>
+<p><label for="recup">Charges récupérables mensuelles, refacturées au locataire (€)</label><br>
+<input id="recup" type="number" min="0" step="any" inputmode="decimal" placeholder="50"></p>
+<p><label for="nonrecup">Charges non récupérables sur l'année (€)</label><br>
+<input id="nonrecup" type="number" min="0" step="any" inputmode="decimal" placeholder="900"></p>
+<p><label for="prix">Prix d'achat, frais compris (€)</label><br>
+<input id="prix" type="number" min="0" step="any" inputmode="decimal" placeholder="90000"></p>
+</form>
+
+<h2>Résultat</h2>
+<div class="tableau-defile" tabindex="0" role="region" aria-label="Tableau, défilement horizontal au clavier"><table>
+<tr><th>Mesure</th><th>Valeur</th></tr>
+<tr><td>Loyer annuel hors charges</td><td class="n" id="r-loyer">—</td></tr>
+<tr><td>Charges récupérables sur l'année (refacturées, non comptées dans le rendement)</td><td class="n" id="r-recup">—</td></tr>
+<tr><td>Charges non récupérables sur l'année</td><td class="n" id="r-nonrecup">—</td></tr>
+<tr><td>Rendement brut</td><td class="n" id="r-brut">—</td></tr>
+<tr><td>Rendement après charges non récupérables</td><td class="n" id="r-net">—</td></tr>
+</table></div>
+<p id="r-msg" aria-live="polite"></p>
+
+<h2>Comment c'est calculé</h2>
+<p><strong>Rendement brut = loyer annuel hors charges ÷ prix d'achat. Rendement après charges non récupérables = (loyer annuel hors charges − charges non récupérables de l'année) ÷ prix d'achat.</strong> Le loyer annuel est le loyer mensuel multiplié par 12. Les charges récupérables sont payées par le locataire : elles ne changent pas le rendement et sont affichées pour information.</p>
+<p>Exemple : loyer de 600&nbsp;€ par mois, soit 7&nbsp;200&nbsp;€ par an ; prix d'achat de 90&nbsp;000&nbsp;€ ; 900&nbsp;€ de charges non récupérables. Rendement brut : 7&nbsp;200 ÷ 90&nbsp;000 = 8,00&nbsp;%. Après charges : (7&nbsp;200 − 900) ÷ 90&nbsp;000 = 7,00&nbsp;%.</p>
+<p>Ne sont pas traités : les impôts et prélèvements sociaux sur les loyers, les périodes de vacance, les impayés, les travaux, l'emprunt et ses intérêts. Un rendement calculé ici n'est pas celui que vous obtiendrez : il dépend de ces éléments. Pour la fiscalité, consultez l'administration fiscale ou un professionnel.</p>
+<noscript><p>Ce calculateur demande JavaScript. Sans lui, divisez le loyer annuel hors charges par le prix d'achat, puis multipliez par 100.</p></noscript>
+</article>
+</main>
+<footer class="pied"><div class="conteneur">
+<p>Budget Facile — conseils simples pour gérer son argent, en français.</p>
+<p class="petit">Les articles sont informatifs et ne constituent pas un conseil financier personnalisé.
+Les modèles Excel présentés sont vendus par Budget Facile via Gumroad.</p>
+</div></footer>
+<script id="noyau">
+// Calcul en centimes entiers. Rendements en points de base (800 = 8,00 %), arrondis à la moitié supérieure.
+function versCentimes(x) { var v = Number(x); return isFinite(v) && v > 0 ? Math.round(v * 100) : 0; }
+function divArrondie(n, d) { return Math.floor((2 * n + d) / (2 * d)); }
+function rendement(loyerMensuel, recupMensuel, nonRecupAnnuel, prix) {
+  var loyer = versCentimes(loyerMensuel) * 12, recup = versCentimes(recupMensuel) * 12;
+  var nonRecup = versCentimes(nonRecupAnnuel), p = versCentimes(prix);
+  return {
+    loyerAnnuel: loyer, recupAnnuel: recup, nonRecupAnnuel: nonRecup, prix: p,
+    brutPb: p > 0 ? divArrondie(loyer * 10000, p) : null,
+    netPb: p > 0 ? divArrondie((loyer - nonRecup) * 10000, p) : null
+  };
+}
+// Rendu : transforme le résultat en textes (espace insécable avant € et %, séparateur de milliers insécable).
+function nbsp() { return " "; }
+function fmtNombre(entier, decimales) {
+  var neg = entier < 0, a = Math.abs(entier), d = decimales === 2 ? 100 : 1;
+  var ent = String(Math.floor(a / d)).replace(/\B(?=(\d{3})+(?!\d))/g, nbsp());
+  var dec = d === 100 ? "," + ("0" + (a % 100)).slice(-2) : "";
+  return (neg ? "-" : "") + ent + dec;
+}
+function rendu(r) {
+  return {
+    loyerAnnuel: fmtNombre(r.loyerAnnuel, 2) + nbsp() + "€",
+    recupAnnuel: fmtNombre(r.recupAnnuel, 2) + nbsp() + "€",
+    nonRecupAnnuel: fmtNombre(r.nonRecupAnnuel, 2) + nbsp() + "€",
+    brut: r.brutPb === null ? "—" : fmtNombre(r.brutPb, 2) + nbsp() + "%",
+    net: r.netPb === null ? "—" : fmtNombre(r.netPb, 2) + nbsp() + "%"
+  };
+}
+</script>
+<script>
+(function () {
+  function val(id) { var v = parseFloat(document.getElementById(id).value); return isNaN(v) || v < 0 ? 0 : v; }
+  var ids = { loyerAnnuel: "r-loyer", recupAnnuel: "r-recup", nonRecupAnnuel: "r-nonrecup", brut: "r-brut", net: "r-net" };
+  function calcul() {
+    var r = rendement(val("loyer"), val("recup"), val("nonrecup"), val("prix")), m = document.getElementById("r-msg");
+    if (r.loyerAnnuel <= 0) {
+      Object.keys(ids).forEach(function (k) { document.getElementById(ids[k]).textContent = "—"; });
+      m.textContent = "Saisissez le loyer mensuel pour voir le résultat.";
+      return;
+    }
+    var t = rendu(r);
+    Object.keys(ids).forEach(function (k) { document.getElementById(ids[k]).textContent = t[k]; });
+    m.textContent = r.prix <= 0
+      ? "Saisissez le prix d'achat pour obtenir les rendements."
+      : "Estimation arithmétique : elle ne tient compte ni des impôts, ni de la vacance, ni des travaux. Ce n'est pas une promesse de rendement.";
+  }
+  document.querySelectorAll("#rdt input").forEach(function (e) { e.addEventListener("input", calcul); });
+  calcul();
+})();
+</script>
+</body>
+</html>

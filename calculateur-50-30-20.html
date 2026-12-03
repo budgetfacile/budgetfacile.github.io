@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculateur règle 50/30/20 : répartissez votre revenu net et comparez à votre budget réel</title>
+<meta name="description" content="Saisissez votre revenu net mensuel : obtenez les montants 50/30/20 et l'écart avec vos dépenses réelles. Calcul dans votre navigateur, rien n'est enregistré.">
+<link rel="canonical" href="https://budgetfacile.github.io/calculateur-50-30-20.html">
+<meta property="og:title" content="Calculateur règle 50/30/20 : répartissez votre revenu net et comparez à votre budget réel">
+<meta property="og:description" content="Saisissez votre revenu net mensuel : obtenez les montants 50/30/20 et l'écart avec vos dépenses réelles. Calcul dans votre navigateur, rien n'est enregistré.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://budgetfacile.github.io/"}]}</script>
+</head>
+<body>
+<header class="entete"><div class="conteneur">
+<a class="logo" href="index.html">Budget <span>Facile</span></a>
+<nav><a href="index.html">Articles</a><a href="modeles.html">Modèles Excel</a><a href="outils-gratuits.html">Gratuit</a></nav>
+</div></header>
+<main class="conteneur">
+<article class="article"><h1>Calculateur 50/30/20 : répartir son revenu net</h1>
+<p>La règle 50/30/20 est un repère : 50&nbsp;% du revenu net pour les besoins, 30&nbsp;% pour les envies, 20&nbsp;% pour l'épargne et le remboursement des dettes. Indiquez votre revenu net mensuel ; si vous le souhaitez, ajoutez vos dépenses réelles pour voir l'écart. Le calcul se fait dans votre navigateur, rien n'est envoyé ni enregistré.</p>
+
+<form id="r532" onsubmit="return false">
+<p><label for="revenu"><strong>Revenu net mensuel</strong> (€)</label><br>
+<input id="revenu" type="number" min="0" step="any" inputmode="decimal" placeholder="2000"></p>
+<p><label for="besoins">Vos besoins réels (loyer, courses, transport, factures) (€, facultatif)</label><br>
+<input id="besoins" type="number" min="0" step="any" inputmode="decimal" placeholder="1200"></p>
+<p><label for="envies">Vos envies réelles (sorties, loisirs, abonnements non vitaux) (€, facultatif)</label><br>
+<input id="envies" type="number" min="0" step="any" inputmode="decimal" placeholder="500"></p>
+<p><label for="epargne">Votre épargne et remboursements de dettes réels (€, facultatif)</label><br>
+<input id="epargne" type="number" min="0" step="any" inputmode="decimal" placeholder="300"></p>
+</form>
+
+<h2>Résultat</h2>
+<div class="tableau-defile" tabindex="0" role="region" aria-label="Tableau, défilement horizontal au clavier"><table>
+<tr><th>Poste</th><th>Cible</th><th>Votre budget</th><th>Part réelle</th><th>Écart</th></tr>
+<tr><td>Besoins (50&nbsp;%)</td><td class="n" id="c-b">—</td><td class="n" id="v-b">—</td><td class="n" id="p-b">—</td><td class="n" id="e-b">—</td></tr>
+<tr><td>Envies (30&nbsp;%)</td><td class="n" id="c-e">—</td><td class="n" id="v-e">—</td><td class="n" id="p-e">—</td><td class="n" id="e-e">—</td></tr>
+<tr><td>Épargne et dettes (20&nbsp;%)</td><td class="n" id="c-s">—</td><td class="n" id="v-s">—</td><td class="n" id="p-s">—</td><td class="n" id="e-s">—</td></tr>
+</table></div>
+<p id="r-msg" aria-live="polite"></p>
+
+<h2>Comment c'est calculé</h2>
+<p><strong>Cible = revenu net × 50&nbsp;%, 30&nbsp;% ou 20&nbsp;%. Écart = votre budget − cible</strong> (positif : vous dépassez la cible). Exemple : 2&nbsp;000&nbsp;€ nets donnent 1&nbsp;000&nbsp;€ de besoins, 600&nbsp;€ d'envies et 400&nbsp;€ d'épargne. Avec 1&nbsp;200&nbsp;€ de besoins, l'écart est de +200&nbsp;€ : les besoins pèsent 60&nbsp;% du revenu.</p>
+<p>Si vos besoins dépassent 50&nbsp;%, ce n'est pas une faute : selon les foyers, le logement pèse déjà une grande part du revenu. Ajustez la règle à votre situation (par exemple 60/20/20) plutôt que de l'abandonner. Pour le détail de la méthode : <a href="articles/regle-50-30-20.html">La règle 50/30/20 : répartir son salaire simplement</a>. Pour savoir ce qui reste après vos charges fixes : <a href="calculateur-reste-a-vivre.html">calculateur de reste à vivre</a>. Repère indicatif, pas un conseil financier personnalisé.</p>
+<noscript><p>Ce calculateur demande JavaScript. Sans lui, multipliez votre revenu net par 0,5, 0,3 et 0,2.</p></noscript>
+</article>
+</main>
+<footer class="pied"><div class="conteneur">
+<p>Budget Facile — conseils simples pour gérer son argent, en français.</p>
+<p class="petit">Les articles sont informatifs et ne constituent pas un conseil financier personnalisé.
+Les modèles Excel présentés sont vendus par Budget Facile via Gumroad.</p>
+</div></footer>
+<script>
+function repartition(revenu, besoins, envies, epargne) {
+  var cibles = { b: revenu * 0.5, e: revenu * 0.3, s: revenu * 0.2 };
+  var reels = { b: besoins, e: envies, s: epargne };
+  var out = {};
+  ["b", "e", "s"].forEach(function (k) {
+    out[k] = { cible: cibles[k], reel: reels[k], part: revenu > 0 && reels[k] !== null ? reels[k] / revenu * 100 : null, ecart: reels[k] !== null ? reels[k] - cibles[k] : null };
+  });
+  return out;
+}
+(function () {
+  if (typeof document === "undefined") { return; }
+  function num(id) { var raw = document.getElementById(id).value; if (raw === "") { return null; } var v = parseFloat(raw); return isNaN(v) || v < 0 ? null : v; }
+  function eur(x) { return x.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "\u00a0€"; }
+  function signe(x) { return (x > 0 ? "+" : "") + eur(x); }
+  function t(id, v) { document.getElementById(id).textContent = v; }
+  function calcul() {
+    var revenu = num("revenu") || 0;
+    var m = document.getElementById("r-msg");
+    var ids = ["b", "e", "s"];
+    if (revenu <= 0) {
+      ids.forEach(function (k) { t("c-" + k, "—"); t("v-" + k, "—"); t("p-" + k, "—"); t("e-" + k, "—"); });
+      m.textContent = "Saisissez votre revenu net mensuel pour voir la répartition.";
+      return;
+    }
+    var r = repartition(revenu, num("besoins"), num("envies"), num("epargne"));
+    ids.forEach(function (k) {
+      t("c-" + k, eur(r[k].cible));
+      t("v-" + k, r[k].reel === null ? "—" : eur(r[k].reel));
+      t("p-" + k, r[k].part === null ? "—" : r[k].part.toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + "\u00a0%");
+      t("e-" + k, r[k].ecart === null ? "—" : signe(r[k].ecart));
+    });
+    var total = (r.b.reel || 0) + (r.e.reel || 0) + (r.s.reel || 0);
+    m.textContent = r.b.reel === null || r.e.reel === null || r.s.reel === null ? "Renseignez vos trois postes réels pour voir si le total correspond à votre revenu." : (total > revenu ? "Vos postes dépassent votre revenu de " + eur(total - revenu) + "." : "Il reste " + eur(revenu - total) + " non affectés.");
+  }
+  document.querySelectorAll("#r532 input").forEach(function (e) { e.addEventListener("input", calcul); });
+  calcul();
+})();
+if (typeof module !== "undefined") { module.exports = { repartition: repartition }; }
+</script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculateur de cotisations trimestrielles de micro-entrepreneur : estimation</title>
+<meta name="description" content="Saisissez vos recettes des 3 mois du trimestre et votre activité : estimation des cotisations sociales et du net. Calcul dans votre navigateur, information et non conseil.">
+<link rel="canonical" href="https://budgetfacile.github.io/calculateur-cotisations-micro-entrepreneur.html">
+<meta property="og:title" content="Calculateur de cotisations trimestrielles de micro-entrepreneur : estimation">
+<meta property="og:description" content="Saisissez vos recettes des 3 mois du trimestre et votre activité : estimation des cotisations sociales et du net. Calcul dans votre navigateur, information et non conseil.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://budgetfacile.github.io/"}]}</script>
+</head>
+<body>
+<header class="entete"><div class="conteneur">
+<a class="logo" href="index.html">Budget <span>Facile</span></a>
+<nav><a href="index.html">Articles</a><a href="modeles.html">Modèles Excel</a><a href="outils-gratuits.html">Gratuit</a></nav>
+</div></header>
+<main class="conteneur">
+<article class="article"><h1>Calculateur : cotisations trimestrielles d'un micro-entrepreneur</h1>
+<p>Saisissez les recettes encaissées chaque mois du trimestre et choisissez la nature de l'activité : le calculateur estime les cotisations sociales et ce qui reste. Le calcul se fait dans votre navigateur, rien n'est envoyé ni enregistré. C'est une estimation, pas un conseil : le montant à payer est celui calculé par l'Urssaf à partir de votre déclaration.</p>
+
+<form id="cot" onsubmit="return false">
+<p><label for="activite"><strong>Nature de l'activité</strong></label><br>
+<select id="activite">
+<option value="123">Vente de marchandises (12,3&nbsp;%)</option>
+<option value="212" selected>Prestation de services BIC (21,2&nbsp;%)</option>
+<option value="256">Activité libérale non réglementée BNC (25,6&nbsp;%)</option>
+</select></p>
+<p><label for="m1">Recettes du 1er mois (€)</label><br>
+<input id="m1" type="number" min="0" step="any" inputmode="decimal" placeholder="1000"></p>
+<p><label for="m2">Recettes du 2e mois (€)</label><br>
+<input id="m2" type="number" min="0" step="any" inputmode="decimal" placeholder="1500"></p>
+<p><label for="m3">Recettes du 3e mois (€)</label><br>
+<input id="m3" type="number" min="0" step="any" inputmode="decimal" placeholder="2000"></p>
+</form>
+
+<h2>Résultat</h2>
+<div class="tableau-defile" tabindex="0" role="region" aria-label="Tableau, défilement horizontal au clavier"><table>
+<tr><th>Mesure</th><th>Valeur</th></tr>
+<tr><td>Recettes du trimestre</td><td class="n" id="r-ca">—</td></tr>
+<tr><td>Taux appliqué</td><td class="n" id="r-taux">—</td></tr>
+<tr><td>Cotisations estimées</td><td class="n" id="r-cot">—</td></tr>
+<tr><td>Reste après cotisations</td><td class="n" id="r-net">—</td></tr>
+</table></div>
+<p id="r-msg" aria-live="polite"></p>
+
+<h2>Comment c'est calculé</h2>
+<p><strong>Cotisations = recettes du trimestre × taux de votre activité.</strong> Taux utilisés : 12,3&nbsp;% pour la vente de marchandises, 21,2&nbsp;% pour les prestations de services commerciales ou artisanales (BIC), 25,6&nbsp;% pour les activités libérales non réglementées (BNC). Source : fiche « Cotisations et contributions sociales » du site entreprendre.service-public.gouv.fr (F36232), vérifiée le 1er janvier 2026, consultée le 2 décembre 2026. Les taux peuvent changer : reprenez-les sur la source officielle.</p>
+<p>Exemple : 1&nbsp;000 + 1&nbsp;500 + 2&nbsp;000 = 4&nbsp;500&nbsp;€ de recettes en prestations de services : 4&nbsp;500 × 21,2&nbsp;% = 954&nbsp;€ de cotisations, 3&nbsp;546&nbsp;€ restants.</p>
+<p>Ne sont pas traités : le versement libératoire de l'impôt, l'ACRE, les activités libérales réglementées (Cipav), la location meublée, la contribution à la formation professionnelle (la page officielle des taux ne précise pas si elle est comprise dans ces pourcentages : vérifiez sur urssaf.fr), la CFE, la TVA et l'impôt sur le revenu. Ces éléments modifient le montant réel : consultez l'Urssaf ou un professionnel. Le choix de la catégorie (vente, services ou libéral) dépend de votre activité réelle : la fiche citée ne classe pas les produits numériques, vérifiez-le auprès de l'Urssaf.</p>
+<noscript><p>Ce calculateur demande JavaScript. Sans lui, multipliez vos recettes du trimestre par le taux de votre activité.</p></noscript>
+</article>
+</main>
+<footer class="pied"><div class="conteneur">
+<p>Budget Facile — conseils simples pour gérer son argent, en français.</p>
+<p class="petit">Les articles sont informatifs et ne constituent pas un conseil financier personnalisé.
+Les modèles Excel présentés sont vendus par Budget Facile via Gumroad.</p>
+</div></footer>
+<script id="noyau">
+// Taux de cotisations sociales en millièmes (123 = 12,3 %). Source : entreprendre.service-public.gouv.fr/vosdroits/F36232, vérifiée le 01/01/2026. À mettre à jour si les taux changent.
+var TAUX = { "123": 123, "212": 212, "256": 256 };
+function cotisations(recettesMois, tauxMilliemes) {
+  var cents = 0;
+  recettesMois.forEach(function (r) { var v = Number(r); if (isFinite(v) && v > 0) { cents += Math.round(v * 100); } });
+  var cot = Math.round(cents * tauxMilliemes / 1000);
+  return { ca: cents / 100, cotisations: cot / 100, net: (cents - cot) / 100 };
+}
+</script>
+<script>
+(function () {
+  function val(id) { var v = parseFloat(document.getElementById(id).value); return isNaN(v) || v < 0 ? 0 : v; }
+  function eur(x) { return x.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €"; }
+  function calcul() {
+    var t = TAUX[document.getElementById("activite").value];
+    var r = cotisations([val("m1"), val("m2"), val("m3")], t), m = document.getElementById("r-msg");
+    if (r.ca <= 0) {
+      ["r-ca", "r-taux", "r-cot", "r-net"].forEach(function (id) { document.getElementById(id).textContent = "—"; });
+      m.textContent = "Saisissez les recettes d'au moins un mois pour voir le résultat.";
+      return;
+    }
+    document.getElementById("r-ca").textContent = eur(r.ca);
+    document.getElementById("r-taux").textContent = (t / 10).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + " %";
+    document.getElementById("r-cot").textContent = eur(r.cotisations);
+    document.getElementById("r-net").textContent = eur(r.net);
+    m.textContent = "Estimation : le montant à payer est celui de l'Urssaf. Vérifiez les taux sur la source officielle.";
+  }
+  document.querySelectorAll("#cot input, #cot select").forEach(function (e) { e.addEventListener("input", calcul); });
+  calcul();
+})();
+</script>
+</body>
+</html>

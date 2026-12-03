@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculateur de mensualisation d'une assistante maternelle : salaire mensuel sur une année complète</title>
+<meta name="description" content="Indiquez le salaire horaire brut et les heures d'accueil par semaine : obtenez le salaire mensualisé (année complète). Calcul dans votre navigateur, information et non conseil juridique.">
+<link rel="canonical" href="https://budgetfacile.github.io/calculateur-mensualisation-assistante-maternelle.html">
+<meta property="og:title" content="Calculateur de mensualisation d'une assistante maternelle : salaire mensuel sur une année complète">
+<meta property="og:description" content="Indiquez le salaire horaire brut et les heures d'accueil par semaine : obtenez le salaire mensualisé (année complète). Calcul dans votre navigateur, information et non conseil juridique.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://budgetfacile.github.io/"}]}</script>
+</head>
+<body>
+<header class="entete"><div class="conteneur">
+<a class="logo" href="index.html">Budget <span>Facile</span></a>
+<nav><a href="index.html">Articles</a><a href="modeles.html">Modèles Excel</a><a href="outils-gratuits.html">Gratuit</a></nav>
+</div></header>
+<main class="conteneur">
+<article class="article"><h1>Calculateur : salaire mensualisé d'une assistante maternelle</h1>
+<p>Pour un accueil régulier sur une année complète (52 semaines, congés payés inclus), le salaire mensuel brut se calcule avec trois informations. Le calcul se fait dans votre navigateur, rien n'est envoyé ni enregistré. C'est une information, pas un conseil juridique : vérifiez toujours avec Pajemploi ou service-public.fr, et avec le contrat.</p>
+
+<form id="mam" onsubmit="return false">
+<p><label for="taux"><strong>Salaire horaire brut convenu</strong> (€)</label><br>
+<input id="taux" type="number" min="0" step="any" inputmode="decimal" placeholder="5"></p>
+<p><label for="heures">Heures d'accueil par semaine</label><br>
+<input id="heures" type="number" min="0" step="any" inputmode="decimal" placeholder="45"></p>
+<p><label for="minimum">Minimum horaire brut en vigueur (€), à reprendre de la source officielle</label><br>
+<input id="minimum" type="number" min="0" step="any" inputmode="decimal" placeholder="4.37"></p>
+</form>
+
+<h2>Résultat</h2>
+<div class="tableau-defile" tabindex="0" role="region" aria-label="Tableau, défilement horizontal au clavier"><table>
+<tr><th>Mesure</th><th>Valeur</th></tr>
+<tr><td>Heures mensualisées par mois</td><td class="n" id="r-h">—</td></tr>
+<tr><td>Salaire mensuel brut</td><td class="n" id="r-sal">—</td></tr>
+<tr><td>Salaire brut sur 12 mois</td><td class="n" id="r-an">—</td></tr>
+</table></div>
+<p id="r-msg" aria-live="polite"></p>
+
+<h2>Comment c'est calculé</h2>
+<p><strong>Salaire mensuel brut = taux horaire brut × heures par semaine × 52 ÷ 12.</strong> Exemple : 5&nbsp;€ de l'heure, 45 heures par semaine : 5 × 45 × 52 ÷ 12 = 975&nbsp;€ par mois, soit 195 heures mensualisées (45 × 52 ÷ 12).</p>
+<p>Ce calcul vaut pour une année complète ; c'est la formule des fiches des DREETS (services de l'État), vérifiée le 2026-12-03. L'année incomplète, les heures majorées, les heures complémentaires et les déductions ne sont pas traités ici : consultez la fiche officielle de service-public.fr sur la mensualisation ou le simulateur Pajemploi.</p>
+<noscript><p>Ce calculateur demande JavaScript. Sans lui, appliquez la formule ci-dessus à la main.</p></noscript>
+</article>
+</main>
+<footer class="pied"><div class="conteneur">
+<p>Budget Facile — conseils simples pour gérer son argent, en français.</p>
+<p class="petit">Les articles sont informatifs et ne constituent pas un conseil financier personnalisé.
+Les modèles Excel présentés sont vendus par Budget Facile via Gumroad.</p>
+</div></footer>
+<script>
+(function () {
+  function val(id) { var v = parseFloat(document.getElementById(id).value); return isNaN(v) || v < 0 ? 0 : v; }
+  function eur(x) { return x.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €"; }
+  function calcul() {
+    var taux = val("taux"), heures = val("heures"), minimum = val("minimum");
+    var m = document.getElementById("r-msg");
+    if (taux <= 0 || heures <= 0) {
+      ["r-h", "r-sal", "r-an"].forEach(function (id) { document.getElementById(id).textContent = "—"; });
+      m.textContent = "Saisissez le salaire horaire brut et les heures par semaine pour voir le résultat.";
+      return;
+    }
+    var sal = Math.round(taux * heures * 52 / 12 * 100) / 100;
+    document.getElementById("r-h").textContent = (heures * 52 / 12).toLocaleString("fr-FR", { maximumFractionDigits: 2 }) + " h";
+    document.getElementById("r-sal").textContent = eur(sal);
+    document.getElementById("r-an").textContent = eur(Math.round(sal * 12 * 100) / 100);
+    m.textContent = minimum > 0 && taux < minimum ? "Attention : le taux saisi est inférieur au minimum que vous avez indiqué. Vérifiez-le sur la source officielle." : "Vérifiez le résultat avec Pajemploi ou service-public.fr avant de l'utiliser.";
+  }
+  document.querySelectorAll("#mam input").forEach(function (e) { e.addEventListener("input", calcul); });
+  calcul();
+})();
+</script>
+</body>
+</html>
