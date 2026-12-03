@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculateur de reste à vivre gratuit : revenus moins charges fixes</title>
+<meta name="description" content="Calculez votre reste à vivre en quelques secondes : saisissez vos revenus nets et vos charges fixes, obtenez le montant mensuel, par jour et la part des charges. Rien n'est envoyé ni enregistré.">
+<link rel="canonical" href="https://budgetfacile.github.io/calculateur-reste-a-vivre.html">
+<meta property="og:title" content="Calculateur de reste à vivre gratuit : revenus moins charges fixes">
+<meta property="og:description" content="Calculez votre reste à vivre en quelques secondes : saisissez vos revenus nets et vos charges fixes, obtenez le montant mensuel, par jour et la part des charges. Rien n'est envoyé ni enregistré.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://budgetfacile.github.io/"}]}</script>
+</head>
+<body>
+<header class="entete"><div class="conteneur">
+<a class="logo" href="index.html">Budget <span>Facile</span></a>
+<nav><a href="index.html">Articles</a><a href="modeles.html">Modèles Excel</a><a href="outils-gratuits.html">Gratuit</a></nav>
+</div></header>
+<main class="conteneur">
+<article class="article"><h1>Calculateur de reste à vivre</h1>
+<p>Le reste à vivre est la somme dont vous disposez chaque mois une fois les charges fixes payées. Saisissez vos montants mensuels : le calcul se fait dans votre navigateur, rien n'est envoyé ni enregistré.</p>
+
+<form id="rav" onsubmit="return false">
+<p><label for="revenus"><strong>Revenus nets du mois</strong> (€)</label><br>
+<input id="revenus" type="number" min="0" step="any" inputmode="decimal" placeholder="2000"></p>
+<p><label for="loyer">Loyer ou crédit immobilier, charges comprises (€)</label><br>
+<input id="loyer" class="charge" type="number" min="0" step="any" inputmode="decimal" placeholder="750"></p>
+<p><label for="energie">Énergie, eau, internet, téléphone (€)</label><br>
+<input id="energie" class="charge" type="number" min="0" step="any" inputmode="decimal" placeholder="140"></p>
+<p><label for="assurances">Assurances et mutuelle (€)</label><br>
+<input id="assurances" class="charge" type="number" min="0" step="any" inputmode="decimal" placeholder="120"></p>
+<p><label for="credits">Autres crédits et pensions (€)</label><br>
+<input id="credits" class="charge" type="number" min="0" step="any" inputmode="decimal" placeholder="150"></p>
+<p><label for="abos">Abonnements (€)</label><br>
+<input id="abos" class="charge" type="number" min="0" step="any" inputmode="decimal" placeholder="40"></p>
+<p><label for="annuel">Dépenses annuelles à lisser (impôts, assurances payées à l'année) : total sur l'année (€)</label><br>
+<input id="annuel" type="number" min="0" step="any" inputmode="decimal" placeholder="360"></p>
+</form>
+
+<h2>Résultat</h2>
+<div class="tableau-defile" tabindex="0" role="region" aria-label="Tableau, défilement horizontal au clavier"><table>
+<tr><th>Mesure</th><th>Valeur</th></tr>
+<tr><td>Total des charges fixes (annuel lissé inclus)</td><td class="n" id="r-charges">—</td></tr>
+<tr><td>Reste à vivre par mois</td><td class="n" id="r-rav">—</td></tr>
+<tr><td>Reste à vivre par jour (30 jours)</td><td class="n" id="r-jour">—</td></tr>
+<tr><td>Part des charges fixes dans les revenus</td><td class="n" id="r-part">—</td></tr>
+</table></div>
+<p id="r-msg" aria-live="polite"></p>
+
+<h2>Comment c'est calculé</h2>
+<p><strong>Reste à vivre = revenus nets − charges fixes.</strong> Les dépenses annuelles sont divisées par 12 avant d'être ajoutées : 360&nbsp;€ par an représentent 30&nbsp;€ par mois. Le montant par jour divise le reste à vivre par 30. Exemple : 2 000&nbsp;€ de revenus et 1 200&nbsp;€ de charges donnent 800&nbsp;€ de reste à vivre, soit 26,67&nbsp;€ par jour (800 ÷ 30) ; les charges représentent 60&nbsp;% des revenus (1 200 ÷ 2 000).</p>
+<p>Ce calcul est un repère simple, pas un conseil financier personnalisé. Certains organismes (bailleurs, banques) utilisent une autre définition du reste à vivre : vérifiez celle qui s'applique à votre dossier. Pour aller plus loin : <a href="articles/reste-a-vivre-calcul.html">Reste à vivre : comment le calculer et que faire s'il est trop faible</a>.</p>
+<noscript><p>Ce calculateur demande JavaScript. Sans lui, appliquez la formule ci-dessus à la main.</p></noscript>
+</article>
+</main>
+<footer class="pied"><div class="conteneur">
+<p>Budget Facile — conseils simples pour gérer son argent, en français.</p>
+<p class="petit">Les articles sont informatifs et ne constituent pas un conseil financier personnalisé.
+Les modèles Excel présentés sont vendus par Budget Facile via Gumroad.</p>
+</div></footer>
+<script>
+(function () {
+  function val(id) { var v = parseFloat(document.getElementById(id).value); return isNaN(v) || v < 0 ? 0 : v; }
+  function eur(x) { return x.toLocaleString("fr-FR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "\u00a0€"; }
+  function calcul() {
+    var revenus = val("revenus"), charges = val("annuel") / 12;
+    document.querySelectorAll(".charge").forEach(function (e) { var v = parseFloat(e.value); charges += isNaN(v) || v < 0 ? 0 : v; });
+    var rav = revenus - charges;
+    document.getElementById("r-charges").textContent = eur(charges);
+    document.getElementById("r-rav").textContent = eur(rav);
+    document.getElementById("r-jour").textContent = eur(rav / 30);
+    document.getElementById("r-part").textContent = revenus > 0 ? (100 * charges / revenus).toLocaleString("fr-FR", { maximumFractionDigits: 1 }) + "\u00a0%" : "—";
+    var m = document.getElementById("r-msg");
+    if (revenus <= 0) { m.textContent = "Saisissez vos revenus nets pour voir le résultat."; }
+    else if (rav < 0) { m.textContent = "Vos charges fixes dépassent vos revenus : commencez par les réexaminer ligne par ligne."; }
+    else { m.textContent = "C'est la somme qui finance courses, transport variable, loisirs et épargne."; }
+  }
+  document.querySelectorAll("#rav input").forEach(function (e) { e.addEventListener("input", calcul); });
+  calcul();
+})();
+</script>
+</body>
+</html>
